@@ -10,11 +10,20 @@ use Illuminate\View\View;
 
 class SocialMediaController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
-        return view('admin.social-media.index', [
-            'socialMedias' => SocialMedia::orderBy('id')->get(),
-        ]);
+        $search = $request->query('search', '');
+
+        $socialMedias = SocialMedia::query()
+            ->where(function ($query) use ($search): void {
+                $query->orWhere('url', 'like', '%' . $search . '%');
+                $query->orWhere('aria-label', 'like', '%' . $search . '%');
+            })
+            ->orderBy('id')
+            ->paginate(5)
+            ->withQueryString();
+
+        return view('admin.social-media.index', compact('socialMedias', 'search'));
     }
 
     public function create(): View

@@ -12,11 +12,21 @@ use RuntimeException;
 
 class CompanyValueController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
-        return view('admin.company-values.index', [
-            'companyValues' => CompanyValues::orderBy('id')->get(),
-        ]);
+        $search = $request->query('search', '');
+
+        $companyValues = CompanyValues::query()
+            ->where(function ($query) use ($search): void {
+                $query->orWhere('title', 'like', '%' . $search . '%');
+                $query->orWhere('description', 'like', '%' . $search . '%');
+                $query->orWhere('icon', 'like', '%' . $search . '%');
+            })
+            ->orderBy('id')
+            ->paginate(5)
+            ->withQueryString();
+
+        return view('admin.company-values.index', compact('companyValues', 'search'));
     }
 
     public function create(): View

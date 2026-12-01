@@ -12,11 +12,20 @@ use RuntimeException;
 
 class MemberController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
-        return view('admin.members.index', [
-            'members' => Member::orderBy('id')->get(),
-        ]);
+        $search = $request->query('search', '');
+
+        $members = Member::query()
+            ->where(function ($query) use ($search): void {
+                $query->orWhere('name', 'like', '%' . $search . '%');
+                $query->orWhere('title', 'like', '%' . $search . '%');
+            })
+            ->orderBy('id')
+            ->paginate(5)
+            ->withQueryString();
+
+        return view('admin.members.index', compact('members', 'search'));
     }
 
     public function create(): View

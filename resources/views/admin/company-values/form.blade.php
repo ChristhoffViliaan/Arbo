@@ -33,7 +33,7 @@
             <div class="flex flex-col gap-3">
                 <label for="icon_image" class="text-sm font-bold">PNG icon (optional, max 2 MB)</label>
                 @if (isset($companyValue) && $companyValue->iconImageUrl())
-                    <img src="{{ $companyValue->iconImageUrl() }}" alt="Current icon for {{ $companyValue->title }}" class="h-16 w-16 rounded-lg border border-[#e1e1d8] object-contain p-2">
+                    <img src="{{ $companyValue->iconImageUrl() }}" alt="Current icon for {{ $companyValue->title }}" class="rounded-lg border border-[#e1e1d8] object-contain p-2" style="width:64px;height:64px;max-width:64px;max-height:64px;">
                 @endif
                 <input id="icon_image" name="icon_image" type="file" accept="image/png,.png"
                        class="w-full rounded-xl border border-dashed border-[#c8c9c0] bg-[#fafaf7] px-4 py-3 text-sm file:mr-4 file:rounded-lg file:border-0 file:bg-[#eaf2e6] file:px-3 file:py-2 file:font-bold file:text-[#347a24]">

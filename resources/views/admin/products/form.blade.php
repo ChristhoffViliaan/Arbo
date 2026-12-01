@@ -31,7 +31,7 @@
             <div class="flex flex-col gap-3">
                 <label for="image" class="text-sm font-bold">Product image {{ $isEditing ? '(optional)' : '' }}</label>
                 @if ($isEditing)
-                    <img src="{{ $product->imageUrl() }}" alt="Current image for {{ $product->name }}" class="h-36 w-52 rounded-xl bg-[#f3f2ed] object-cover">
+                    <img src="{{ $product->imageUrl() }}" alt="Current image for {{ $product->name }}" class="rounded-xl bg-[#f3f2ed] object-cover" style="width:208px;height:144px;max-width:100%;max-height:144px;">
                 @endif
                 <input id="image" name="image" type="file" accept=".jpg,.jpeg,.png,.webp"
                        class="w-full rounded-xl border border-dashed border-[#c8c9c0] bg-[#fafaf7] px-4 py-3 text-sm file:mr-4 file:rounded-lg file:border-0 file:bg-[#eaf2e6] file:px-3 file:py-2 file:font-bold file:text-[#347a24]">

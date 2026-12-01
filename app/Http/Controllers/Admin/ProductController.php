@@ -12,11 +12,18 @@ use RuntimeException;
 
 class ProductController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
-        return view('admin.products.index', [
-            'products' => Product::orderBy('id')->get(),
-        ]);
+        $search = $request->query('search', '');
+
+        $products = Product::query()
+            ->where('name', 'like', '%' . $search . '%')
+            ->orWhere('description', 'like', '%' . $search . '%')
+            ->orderBy('id')
+            ->paginate(5)
+            ->withQueryString();
+
+        return view('admin.products.index', compact('products', 'search'));
     }
 
     public function create(): View
@@ -36,9 +43,7 @@ class ProductController extends Controller
         $attributes['image'] = $imagePath;
         Product::create($attributes);
 
-        return redirect()
-            ->route('admin.products.index')
-            ->with('status', 'Product created.');
+        return redirect()->route('admin.products.index')->with('status', 'Product created.');
     }
 
     public function edit(Product $product): View
@@ -68,21 +73,16 @@ class ProductController extends Controller
             $this->deleteUploadedImage($previousImage);
         }
 
-        return redirect()
-            ->route('admin.products.index')
-            ->with('status', 'Product updated.');
+        return redirect()->route('admin.products.index')->with('status', 'Product updated.');
     }
 
     public function destroy(Product $product): RedirectResponse
     {
         $image = $product->image;
         $product->delete();
-
         $this->deleteUploadedImage($image);
 
-        return redirect()
-            ->route('admin.products.index')
-            ->with('status', 'Product deleted.');
+        return redirect()->route('admin.products.index')->with('status', 'Product deleted.');
     }
 
     private function deleteUploadedImage(string $image): void
