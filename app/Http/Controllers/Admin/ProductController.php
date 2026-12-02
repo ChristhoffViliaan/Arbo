@@ -7,6 +7,7 @@ use App\Models\Product;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 use RuntimeException;
 
@@ -17,8 +18,10 @@ class ProductController extends Controller
         $search = $request->query('search', '');
 
         $products = Product::query()
-            ->where('name', 'like', '%' . $search . '%')
-            ->orWhere('description', 'like', '%' . $search . '%')
+            ->where(function ($query) use ($search): void {
+                $query->where('name', 'like', '%' . $search . '%')
+                    ->orWhere('description', 'like', '%' . $search . '%');
+            })
             ->orderBy('id')
             ->paginate(5)
             ->withQueryString();
@@ -33,15 +36,28 @@ class ProductController extends Controller
 
     public function store(Request $request): RedirectResponse
     {
+        $data = $request->validate([
+            'name' => ['required', 'string', 'max:255', 'unique:products,name'],
+            'description' => ['required', 'string', 'max:10000'],
+            'image' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
+        ], [
+            'name.required' => 'Enter a product name.',
+            'name.unique' => 'A product with this name already exists.',
+            'description.required' => 'Enter a product description.',
+            'image.required' => 'Choose a product image.',
+            'image.image' => 'The product image must be a valid image file.',
+            'image.mimes' => 'The product image must be JPG, JPEG, PNG, or WebP.',
+            'image.max' => 'The product image must not exceed 5 MB.',
+        ]);
+
         $imagePath = $request->file('image')->storePublicly('uploads/products', 'public');
 
         if ($imagePath === false) {
             throw new RuntimeException('Unable to store the product image.');
         }
 
-        $attributes = $request->only(['name', 'description']);
-        $attributes['image'] = $imagePath;
-        Product::create($attributes);
+        $data['image'] = $imagePath;
+        Product::create($data);
 
         return redirect()->route('admin.products.index')->with('status', 'Product created.');
     }
@@ -53,8 +69,20 @@ class ProductController extends Controller
 
     public function update(Request $request, Product $product): RedirectResponse
     {
-        $attributes = $request->only(['name', 'description']);
-        unset($attributes['image']);
+        $data = $request->validate([
+            'name' => ['required', 'string', 'max:255', Rule::unique('products', 'name')->ignore($product->id)],
+            'description' => ['required', 'string', 'max:10000'],
+            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
+        ], [
+            'name.required' => 'Enter a product name.',
+            'name.unique' => 'A product with this name already exists.',
+            'description.required' => 'Enter a product description.',
+            'image.image' => 'The product image must be a valid image file.',
+            'image.mimes' => 'The product image must be JPG, JPEG, PNG, or WebP.',
+            'image.max' => 'The product image must not exceed 5 MB.',
+        ]);
+
+        unset($data['image']);
 
         if ($request->hasFile('image')) {
             $imagePath = $request->file('image')->storePublicly('uploads/products', 'public');
@@ -64,10 +92,10 @@ class ProductController extends Controller
             }
 
             $previousImage = $product->image;
-            $attributes['image'] = $imagePath;
+            $data['image'] = $imagePath;
         }
 
-        $product->update($attributes);
+        $product->update($data);
 
         if (isset($previousImage)) {
             $this->deleteUploadedImage($previousImage);

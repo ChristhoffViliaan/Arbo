@@ -17,14 +17,16 @@
 
             <div class="flex flex-col gap-2">
                 <label for="url" class="text-sm font-bold">Social media URL</label>
-                <input id="url" name="url" type="url" value="{{ $socialMedia->url ?? '' }}" maxlength="500"
+                <input id="url" name="url" type="url" value="{{ old('url', $socialMedia->url ?? '') }}" required maxlength="500"
                        class="w-full rounded-xl border border-[#d6d7ce] px-4 py-3 outline-none transition focus:border-[#49a32d] focus:ring-4 focus:ring-[#49a32d]/10">
+                @error('url') <p class="text-sm text-red-600">{{ $message }}</p> @enderror
             </div>
 
             <div class="flex flex-col gap-2">
                 <label for="aria-label" class="text-sm font-bold">Accessible name</label>
-                <input id="aria-label" name="aria-label" type="text" value="{{ $socialMedia->{'aria-label'} ?? '' }}" maxlength="255"
+                <input id="aria-label" name="aria-label" type="text" value="{{ old('aria-label', $socialMedia->{'aria-label'} ?? '') }}" required maxlength="255"
                        class="w-full rounded-xl border border-[#d6d7ce] px-4 py-3 outline-none transition focus:border-[#49a32d] focus:ring-4 focus:ring-[#49a32d]/10">
+                @error('aria-label') <p class="text-sm text-red-600">{{ $message }}</p> @enderror
                 <p class="text-xs text-[#777972]">Use a platform name such as Instagram, Facebook, LinkedIn, YouTube, TikTok, X, WhatsApp or Telegram to show its icon.</p>
             </div>
 

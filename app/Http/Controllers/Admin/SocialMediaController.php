@@ -16,8 +16,8 @@ class SocialMediaController extends Controller
 
         $socialMedias = SocialMedia::query()
             ->where(function ($query) use ($search): void {
-                $query->orWhere('url', 'like', '%' . $search . '%');
-                $query->orWhere('aria-label', 'like', '%' . $search . '%');
+                $query->where('url', 'like', '%' . $search . '%')
+                    ->orWhere('aria-label', 'like', '%' . $search . '%');
             })
             ->orderBy('id')
             ->paginate(5)
@@ -33,7 +33,17 @@ class SocialMediaController extends Controller
 
     public function store(Request $request): RedirectResponse
     {
-        SocialMedia::create($request->only(['url', 'aria-label']));
+        $data = $request->validate([
+            'url' => ['required', 'url', 'max:500'],
+            'aria-label' => ['required', 'string', 'max:255'],
+        ], [
+            'url.required' => 'Enter the social media URL.',
+            'url.url' => 'Enter a valid URL, including https://.',
+            'url.max' => 'The URL must not exceed 500 characters.',
+            'aria-label.required' => 'Enter the social media platform name.',
+        ]);
+
+        SocialMedia::create($data);
 
         return redirect()
             ->route('admin.social-media.index')
@@ -47,7 +57,17 @@ class SocialMediaController extends Controller
 
     public function update(Request $request, SocialMedia $socialMedia): RedirectResponse
     {
-        $socialMedia->update($request->only(['url', 'aria-label']));
+        $data = $request->validate([
+            'url' => ['required', 'url', 'max:500'],
+            'aria-label' => ['required', 'string', 'max:255'],
+        ], [
+            'url.required' => 'Enter the social media URL.',
+            'url.url' => 'Enter a valid URL, including https://.',
+            'url.max' => 'The URL must not exceed 500 characters.',
+            'aria-label.required' => 'Enter the social media platform name.',
+        ]);
+
+        $socialMedia->update($data);
 
         return redirect()
             ->route('admin.social-media.index')

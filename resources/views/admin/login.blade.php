@@ -47,6 +47,7 @@
                     autocomplete="username"
                     class="w-full rounded-lg border border-[#d9ded6] bg-[#fafbf9] px-4 py-2.5 text-sm outline-none transition focus:border-[#49b32c] focus:ring-2 focus:ring-[#49b32c]/20"
                 >
+                @error('username') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
             </div>
 
             <div>
@@ -62,6 +63,7 @@
                     autocomplete="current-password"
                     class="w-full rounded-lg border border-[#d9ded6] bg-[#fafbf9] px-4 py-2.5 text-sm outline-none transition focus:border-[#49b32c] focus:ring-2 focus:ring-[#49b32c]/20"
                 >
+                @error('password') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
             </div>
 
             <div class="flex justify-center pt-2">

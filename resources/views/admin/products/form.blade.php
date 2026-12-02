@@ -18,14 +18,16 @@
 
             <div class="flex flex-col gap-2">
                 <label for="name" class="text-sm font-bold">Product name</label>
-                <input id="name" name="name" type="text" value="{{ $product->name ?? '' }}" maxlength="255"
+                <input id="name" name="name" type="text" value="{{ old('name', $product->name ?? '') }}" required maxlength="255"
                        class="w-full rounded-xl border border-[#d6d7ce] px-4 py-3 outline-none transition focus:border-[#49a32d] focus:ring-4 focus:ring-[#49a32d]/10">
+                @error('name') <p class="text-sm text-red-600">{{ $message }}</p> @enderror
             </div>
 
             <div class="flex flex-col gap-2">
                 <label for="description" class="text-sm font-bold">Description</label>
-                <textarea id="description" name="description" rows="5" maxlength="10000"
-                          class="w-full resize-y rounded-xl border border-[#d6d7ce] px-4 py-3 outline-none transition focus:border-[#49a32d] focus:ring-4 focus:ring-[#49a32d]/10">{{ $product->description ?? '' }}</textarea>
+                <textarea id="description" name="description" rows="5" maxlength="10000" required
+                          class="w-full resize-y rounded-xl border border-[#d6d7ce] px-4 py-3 outline-none transition focus:border-[#49a32d] focus:ring-4 focus:ring-[#49a32d]/10">{{ old('description', $product->description ?? '') }}</textarea>
+                @error('description') <p class="text-sm text-red-600">{{ $message }}</p> @enderror
             </div>
 
             <div class="flex flex-col gap-3">
@@ -33,9 +35,10 @@
                 @if ($isEditing)
                     <img src="{{ $product->imageUrl() }}" alt="Current image for {{ $product->name }}" class="rounded-xl bg-[#f3f2ed] object-cover" style="width:208px;height:144px;max-width:100%;max-height:144px;">
                 @endif
-                <input id="image" name="image" type="file" accept=".jpg,.jpeg,.png,.webp"
+                <input id="image" name="image" type="file" accept=".jpg,.jpeg,.png,.webp" {{ $isEditing ? '' : 'required' }}
                        class="w-full rounded-xl border border-dashed border-[#c8c9c0] bg-[#fafaf7] px-4 py-3 text-sm file:mr-4 file:rounded-lg file:border-0 file:bg-[#eaf2e6] file:px-3 file:py-2 file:font-bold file:text-[#347a24]">
                 <p class="text-xs text-[#777972]">JPG, PNG or WebP, up to 5 MB.</p>
+                @error('image') <p class="text-sm text-red-600">{{ $message }}</p> @enderror
             </div>
 
             <div class="flex flex-wrap justify-end gap-3 border-t border-[#eeeeea] pt-5">
