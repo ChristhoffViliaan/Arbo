@@ -184,7 +184,7 @@
                                 <span class="card-kicker">Arbo collection</span>
                                 <h3>{{ $product->name }}</h3>
                                 <p>{{ $product->description }}</p>
-                                <a href="https://wa.me/6281234567890" aria-label="Ask about {{ $product->name }}">Learn more <span aria-hidden="true">↗</span></a>
+                                <a href="https://wa.me/6285940790005" aria-label="Ask about {{ $product->name }}">Learn more <span aria-hidden="true">↗</span></a>
                             </div>
                         </article>
                     @endforeach
@@ -217,7 +217,7 @@
                     <h2>B2B Supply</h2>
                     <p>Arbo connects industrial customers with dependable wood materials and products. We value clear communication, consistent quality, and a supply approach shaped around your business needs.</p>
                     <p>Whether you are sourcing timber, wood residues, or processed materials, our team is ready to discuss the right fit for your operation.</p>
-                    <a class="button button-dark" href="https://wa.me/6281234567890">Discuss a partnership <span aria-hidden="true">↗</span></a>
+                    <a class="button button-dark" href="https://wa.me/6285940790005">Discuss a partnership <span aria-hidden="true">↗</span></a>
                 </div>
             </div>
         </section>
@@ -264,7 +264,7 @@
                 <span class="eyebrow">Better materials. Better together.</span>
                 <h2>Let’s Partner!</h2>
                 <p>Let’s create more value from every resource.</p>
-                <a class="button button-light" href="https://wa.me/6281234567890">Start a conversation <span aria-hidden="true">↗</span></a>
+                <a class="button button-light" href="https://wa.me/6285940790005">Start a conversation <span aria-hidden="true">↗</span></a>
             </div>
         </section>
 
@@ -344,7 +344,7 @@
         </div>
     </footer>
 
-    <a class="floating-contact" href="https://wa.me/6281234567890" aria-label="Contact Arbo on WhatsApp">
+    <a class="floating-contact" href="https://wa.me/6285940790005" aria-label="Contact Arbo on WhatsApp">
         <span class="floating-contact-label">Contact Us</span>
         <img src="{{ asset('images/others/Green Whatsapp.png') }}" alt="" aria-hidden="true">
     </a>
