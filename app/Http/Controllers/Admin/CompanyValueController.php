@@ -55,8 +55,6 @@ class CompanyValueController extends Controller
             'description.required' => 'Enter a company value description.',
         ]);
 
-        // The uploaded PNG takes precedence visually; icon remains populated because
-        // the database column is required and the image is stored separately.
         $data['icon'] = $data['icon'] ?? 'accountability';
 
         if ($request->hasFile('icon_image')) {

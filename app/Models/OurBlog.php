@@ -7,6 +7,5 @@ use Illuminate\Database\Eloquent\Model;
 
 class OurBlog extends Model
 {
-    /** @use HasFactory<\Database\Factories\OurBlogFactory> */
     use HasFactory;
 }

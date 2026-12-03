@@ -8,7 +8,6 @@ use Illuminate\Database\Eloquent\Model;
 
 class Product extends Model
 {
-    /** @use HasFactory<ProductFactory> */
     use HasFactory;
 
     public $timestamps = false;

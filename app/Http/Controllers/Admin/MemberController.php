@@ -25,7 +25,6 @@ class MemberController extends Controller
             ->orderBy('id')
             ->paginate(5)
             ->withQueryString();
-
         return view('admin.members.index', compact('members', 'search'));
     }
 

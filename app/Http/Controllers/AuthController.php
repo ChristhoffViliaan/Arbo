@@ -28,8 +28,6 @@ class AuthController extends Controller
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
 
-            // Both ordinary users and administrators land on the dashboard.
-            // AdminOnly middleware protects the management routes separately.
             return redirect()->route('admin.dashboard');
         }
 

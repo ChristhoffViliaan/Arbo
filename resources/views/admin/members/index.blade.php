@@ -4,7 +4,13 @@
 @section('content')
     <section class="space-y-5">
         <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <form method="GET" action="{{ route('admin.members.index') }}" class="flex w-full max-w-xl gap-2"><input type="search" name="search" value="{{ $search }}" placeholder="Search members by name or role..." class="min-w-0 flex-1 rounded-xl border border-[#d6d7ce] bg-white px-4 py-3 outline-none focus:border-[#49a32d] focus:ring-4 focus:ring-[#49a32d]/10"><button class="rounded-xl bg-[#17251b] px-5 py-3 font-bold text-white">Search</button>@if ($search !== '')<a href="{{ route('admin.members.index') }}" class="rounded-xl border border-[#d6d7ce] px-4 py-3 font-semibold">Clear</a>@endif</form>
+            <form method="GET" action="{{ route('admin.members.index') }}" class="flex w-full max-w-xl gap-2">
+                <input type="search" name="search" value="{{ $search }}" placeholder="Search members by name or role..." class="min-w-0 flex-1 rounded-xl border border-[#d6d7ce] bg-white px-4 py-3 outline-none focus:border-[#49a32d] focus:ring-4 focus:ring-[#49a32d]/10">
+                <button class="rounded-xl bg-[#17251b] px-5 py-3 font-bold text-white">Search</button>
+                @if ($search !== '')
+                    <a href="{{ route('admin.members.index') }}" class="rounded-xl border border-[#d6d7ce] px-4 py-3 font-semibold">Clear</a>
+                @endif
+            </form>
             <a href="{{ route('admin.members.create') }}" class="shrink-0 rounded-xl bg-[#49a32d] px-5 py-3 text-center font-bold text-white">Add member</a>
         </div>
         @if (session('status'))<p class="rounded-xl bg-[#eaf2e6] p-4 text-sm font-semibold text-[#347a24]">{{ session('status') }}</p>@endif

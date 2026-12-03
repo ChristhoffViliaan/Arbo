@@ -8,7 +8,6 @@ use Illuminate\Database\Eloquent\Model;
 
 class Member extends Model
 {
-    /** @use HasFactory<MemberFactory> */
     use HasFactory;
 
     public $timestamps = false;

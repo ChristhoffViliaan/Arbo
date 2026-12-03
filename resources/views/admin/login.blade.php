@@ -10,33 +10,26 @@
 <body class="grid min-h-screen place-items-center bg-[#f0edeb] px-6 py-10 text-[#20231f]">
 
     <main class="mx-4 w-full max-w-sm rounded-2xl border border-[#e2e5df] bg-white px-8 py-9 shadow-xl">
-
         <div class="mb-7 text-center">
             <h1 class="text-3xl font-bold tracking-tight text-[#17251b]">
                 Arbo Admin
             </h1>
-
             <div class="mx-auto mt-3 h-1 w-12 rounded-full bg-[#49b32c]"></div>
-
             <p class="mt-4 text-sm text-[#777972]">
                 Sign in to manage the website
             </p>
         </div>
-
         @if ($errors->any())
             <div class="mb-5 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
                 {{ $errors->first() }}
             </div>
         @endif
-
         <form action="{{ route('admin.login.submit') }}" method="POST" class="space-y-5">
             @csrf
-
             <div>
                 <label for="username" class="mb-2 block text-sm font-semibold text-[#17251b]">
                     Username
                 </label>
-
                 <input
                     id="username"
                     name="username"
@@ -49,12 +42,10 @@
                 >
                 @error('username') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
             </div>
-
             <div>
                 <label for="password" class="mb-2 block text-sm font-semibold text-[#17251b]">
                     Password
                 </label>
-
                 <input
                     id="password"
                     name="password"
@@ -65,7 +56,6 @@
                 >
                 @error('password') <p class="mt-1 text-sm text-red-600">{{ $message }}</p> @enderror
             </div>
-
             <div class="flex justify-center pt-2">
                 <button
                     type="submit"
@@ -74,10 +64,7 @@
                     Login
                 </button>
             </div>
-
         </form>
-
     </main>
-
 </body>
 </html>
