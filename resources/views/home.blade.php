@@ -179,7 +179,7 @@
                 <div class="product-grid content-track {{ $products->count() > 3 ? 'is-carousel' : '' }}" data-carousel-track role="list" aria-label="Our products">
                     @foreach ($products as $product)
                         <article class="product-card" role="listitem">
-                            <div class="product-image"><img src="{{ asset('images/' . ltrim($product->image, '/')) }}" alt="{{ $product->name }}" loading="lazy"></div>
+                            <div class="product-image"><img src="{{ $product->imageUrl() }}" alt="{{ $product->name }}" loading="lazy"></div>
                             <div class="product-copy">
                                 <span class="card-kicker">Arbo collection</span>
                                 <h3>{{ $product->name }}</h3>
@@ -279,7 +279,7 @@
                         <div class="team-grid-row team-grid-row-{{ $teamRow->count() }}">
                             @foreach ($teamRow as $member)
                                 <article class="team-card">
-                                    <div class="team-photo"><img src="{{ asset('images/' . ltrim($member->image, '/')) }}" alt="{{ $member->name }}" loading="lazy"></div>
+                                    <div class="team-photo"><img src="{{ $member->imageUrl() }}" alt="{{ $member->name }}" loading="lazy"></div>
                                     <h3>{{ $member->name }}</h3>
                                     <p>{{ $member->title }}</p>
                                 </article>
