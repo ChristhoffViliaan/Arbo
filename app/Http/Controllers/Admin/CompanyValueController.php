@@ -97,7 +97,6 @@ class CompanyValueController extends Controller
 
         $previousImage = $companyValue->icon_image;
 
-        // An empty icon means keep the current icon unless a new PNG is uploaded.
         $shouldClearImage = ! empty($data['icon'] ?? null) && ! $request->hasFile('icon_image');
 
         if (empty($data['icon'] ?? null)) {
@@ -113,7 +112,6 @@ class CompanyValueController extends Controller
 
             $data['icon_image'] = $imagePath;
         } elseif ($shouldClearImage) {
-            // Choosing a built-in icon removes the previously uploaded PNG.
             $data['icon_image'] = null;
         } else {
             unset($data['icon_image']);

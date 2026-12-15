@@ -17,7 +17,6 @@ class AuthController extends Controller
 
         return view('admin.login');
     }
-
     public function login(Request $request): RedirectResponse
     {
         $credentials = $request->validate([
@@ -27,7 +26,6 @@ class AuthController extends Controller
 
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
-
             return redirect()->route('admin.dashboard');
         }
 

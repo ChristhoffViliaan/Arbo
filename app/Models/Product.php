@@ -16,6 +16,7 @@ class Product extends Model
         'name',
         'description',
         'image',
+        'price',
     ];
 
     public function imageUrl(): string
