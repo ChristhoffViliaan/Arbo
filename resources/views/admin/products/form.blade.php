@@ -30,6 +30,13 @@
                 @error('description') <p class="text-sm text-red-600">{{ $message }}</p> @enderror
             </div>
 
+            <div class="flex flex-col gap-2">
+                <label for="price" class="text-sm font-bold">Price or pricing note</label>
+                <input id="price" name="price" type="text" value="{{ old('price', $product->price ?? '') }}" required maxlength="255"
+                       class="w-full rounded-xl border border-[#d6d7ce] px-4 py-3 outline-none transition focus:border-[#49a32d] focus:ring-4 focus:ring-[#49a32d]/10">
+                @error('price') <p class="text-sm text-red-600">{{ $message }}</p> @enderror
+            </div>
+
             <div class="flex flex-col gap-3">
                 <label for="image" class="text-sm font-bold">Product image {{ $isEditing ? '(optional)' : '' }}</label>
                 @if ($isEditing)
