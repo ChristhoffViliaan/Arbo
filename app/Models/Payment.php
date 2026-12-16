@@ -20,7 +20,7 @@ class Payment extends Model
     protected function casts(): array
     {
         return [
-            'sales_order_id' => 'decimal:2',
+            'sales_order_id' => 'integer',
             'amount' => 'decimal:2',
             'payment_date' => 'date'
         ];

@@ -8,4 +8,11 @@ use Illuminate\Database\Eloquent\Model;
 class OurGallery extends Model
 {
     use HasFactory;
+
+    public $timestamps = false;
+
+    protected $fillable = [
+        'image',
+        'alt_text',
+    ];
 }
