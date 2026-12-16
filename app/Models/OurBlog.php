@@ -8,4 +8,13 @@ use Illuminate\Database\Eloquent\Model;
 class OurBlog extends Model
 {
     use HasFactory;
+
+    public $timestamps = false;
+
+    protected $fillable = [
+        'subtext',
+        'description',
+        'title',
+        'image',
+    ];
 }
