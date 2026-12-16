@@ -22,6 +22,14 @@
                     <a href="{{ route('admin.members.index') }}" class="transition-colors hover:text-[#49b32c]">Members</a>
                     <a href="{{ route('admin.company-values.index') }}" class="transition-colors hover:text-[#49b32c]">Company Values</a>
                     <a href="{{ route('admin.social-media.index') }}" class="transition-colors hover:text-[#49b32c]">Social Media</a>
+                    <a href="{{ route('admin.inventory-items.index') }}" class="transition-colors hover:text-[#49b32c]">Inventory</a>
+                    <a href="{{ route('admin.events.index') }}" class="transition-colors hover:text-[#49b32c]">Events</a>
+                    <a href="{{ route('admin.suppliers.index') }}" class="transition-colors hover:text-[#49b32c]">Suppliers</a>
+                    <a href="{{ route('admin.sales-orders.index') }}" class="transition-colors hover:text-[#49b32c]">Sales Orders</a>
+                    <a href="{{ route('admin.payments.index') }}" class="transition-colors hover:text-[#49b32c]">Payments</a>
+                    <a href="{{ route('admin.blogs.index') }}" class="transition-colors hover:text-[#49b32c]">Blog Posts</a>
+                    <a href="{{ route('admin.gallery.index') }}" class="transition-colors hover:text-[#49b32c]">Gallery</a>
+                    <a href="{{ route('admin.editing-history.index') }}" class="transition-colors hover:text-[#49b32c]">Editing History</a>
                 @endif
                 <form action="{{ route('admin.logout') }}" method="POST">
                     @csrf
