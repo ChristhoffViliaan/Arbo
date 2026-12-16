@@ -20,7 +20,8 @@ class ProductController extends Controller
         $products = Product::query()
             ->where(function ($query) use ($search): void {
                 $query->where('name', 'like', '%' . $search . '%')
-                    ->orWhere('description', 'like', '%' . $search . '%');
+                    ->orWhere('description', 'like', '%' . $search . '%')
+                    ->orWhere('price', 'like', '%' . $search . '%');
             })
             ->orderBy('id')
             ->paginate(5)
@@ -39,11 +40,13 @@ class ProductController extends Controller
         $data = $request->validate([
             'name' => ['required', 'string', 'max:255', 'unique:products,name'],
             'description' => ['required', 'string', 'max:10000'],
+            'price' => ['required', 'string', 'max:255'],
             'image' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
         ], [
             'name.required' => 'Enter a product name.',
             'name.unique' => 'A product with this name already exists.',
             'description.required' => 'Enter a product description.',
+            'price.required' => 'Enter a product price or pricing note.',
             'image.required' => 'Choose a product image.',
             'image.image' => 'The product image must be a valid image file.',
             'image.mimes' => 'The product image must be JPG, JPEG, PNG, or WebP.',
@@ -72,11 +75,13 @@ class ProductController extends Controller
         $data = $request->validate([
             'name' => ['required', 'string', 'max:255', Rule::unique('products', 'name')->ignore($product->id)],
             'description' => ['required', 'string', 'max:10000'],
+            'price' => ['required', 'string', 'max:255'],
             'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
         ], [
             'name.required' => 'Enter a product name.',
             'name.unique' => 'A product with this name already exists.',
             'description.required' => 'Enter a product description.',
+            'price.required' => 'Enter a product price or pricing note.',
             'image.image' => 'The product image must be a valid image file.',
             'image.mimes' => 'The product image must be JPG, JPEG, PNG, or WebP.',
             'image.max' => 'The product image must not exceed 5 MB.',
