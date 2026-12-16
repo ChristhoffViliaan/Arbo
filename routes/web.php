@@ -1,9 +1,17 @@
 <?php
 
 use App\Http\Controllers\Admin\CompanyValueController;
+use App\Http\Controllers\Admin\BlogController;
+use App\Http\Controllers\Admin\EditingHistoryController;
+use App\Http\Controllers\Admin\EventController;
+use App\Http\Controllers\Admin\GalleryController;
+use App\Http\Controllers\Admin\InventoryItemController;
 use App\Http\Controllers\Admin\MemberController;
+use App\Http\Controllers\Admin\PaymentController;
 use App\Http\Controllers\Admin\ProductController;
+use App\Http\Controllers\Admin\SalesOrderController;
 use App\Http\Controllers\Admin\SocialMediaController;
+use App\Http\Controllers\Admin\SupplierController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\HomeController;
 use App\Http\Middleware\AdminOnly;
@@ -37,5 +45,24 @@ Route::prefix('admin')
             Route::resource('social-media', SocialMediaController::class)
                 ->only(['index', 'create', 'store', 'edit', 'update', 'destroy'])
                 ->parameters(['social-media' => 'socialMedia']);
+            Route::resource('inventory-items', InventoryItemController::class)
+                ->only(['index', 'create', 'store', 'edit', 'update', 'destroy'])
+                ->parameters(['inventory-items' => 'inventoryItem']);
+            Route::resource('events', EventController::class)
+                ->only(['index', 'create', 'store', 'edit', 'update', 'destroy']);
+            Route::resource('suppliers', SupplierController::class)
+                ->only(['index', 'create', 'store', 'edit', 'update', 'destroy']);
+            Route::resource('sales-orders', SalesOrderController::class)
+                ->only(['index', 'create', 'store', 'edit', 'update', 'destroy'])
+                ->parameters(['sales-orders' => 'salesOrder']);
+            Route::resource('payments', PaymentController::class)
+                ->only(['index', 'create', 'store', 'edit', 'update', 'destroy']);
+            Route::resource('blogs', BlogController::class)
+                ->only(['index', 'create', 'store', 'edit', 'update', 'destroy']);
+            Route::resource('gallery', GalleryController::class)
+                ->only(['index', 'create', 'store', 'edit', 'update', 'destroy']);
+            Route::get('/editing-history', [EditingHistoryController::class, 'index'])
+                ->name('editing-history.index');
         });
     });
+
