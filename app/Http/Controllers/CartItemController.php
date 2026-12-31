@@ -12,27 +12,6 @@ use Illuminate\Validation\ValidationException;
 
 class CartItemController extends Controller
 {
-    public function checkout(Request $request): RedirectResponse
-    {
-        $cartItems = $request->user()
-            ->shoppingCart()
-            ->with('items.product')
-            ->first()
-            ?->items ?? collect();
-
-        if ($cartItems->isEmpty()) {
-            return redirect()->route('dashboard')->with('status', 'Your cart is empty.');
-        }
-
-        $checkoutItems = $cartItems
-            ->map(fn (CartItem $item): string => '- '.$item->product->name.' x '.$item->quantity)
-            ->implode("\n");
-        $checkoutMessage = "Hello Arbo, I would like to order:\n{$checkoutItems}\n\nName: ".$request->user()->name;
-        $checkoutUrl = 'https://wa.me/6285940790005?text='.rawurlencode($checkoutMessage);
-
-        return redirect()->away($checkoutUrl);
-    }
-
     public function store(Request $request): RedirectResponse
     {
         $data = $request->validate([
