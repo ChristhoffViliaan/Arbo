@@ -1,7 +1,7 @@
 <?php
 
-use App\Http\Controllers\Admin\CompanyValueController;
 use App\Http\Controllers\Admin\BlogController;
+use App\Http\Controllers\Admin\CompanyValueController;
 use App\Http\Controllers\Admin\EditingHistoryController;
 use App\Http\Controllers\Admin\EventController;
 use App\Http\Controllers\Admin\GalleryController;
@@ -13,6 +13,8 @@ use App\Http\Controllers\Admin\SalesOrderController;
 use App\Http\Controllers\Admin\SocialMediaController;
 use App\Http\Controllers\Admin\SupplierController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\CartItemController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\HomeController;
 use App\Http\Middleware\AdminOnly;
 use Illuminate\Support\Facades\Route;
@@ -23,6 +25,12 @@ Route::get('/admin/login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/admin/login', [AuthController::class, 'login'])
     ->middleware('throttle:5,1')
     ->name('admin.login.submit');
+Route::get('/register', [AuthController::class, 'showRegistration'])
+    ->middleware('guest')
+    ->name('register');
+Route::post('/register', [AuthController::class, 'register'])
+    ->middleware(['guest', 'throttle:5,1'])
+    ->name('register.submit');
 
 Route::prefix('admin')
     ->name('admin.')
@@ -30,7 +38,7 @@ Route::prefix('admin')
     ->group(function (): void {
         Route::get('/', function () {
             return view('admin.dashboard');
-        })->name('dashboard');
+        })->middleware(AdminOnly::class)->name('dashboard');
 
         Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
@@ -66,3 +74,10 @@ Route::prefix('admin')
         });
     });
 
+Route::middleware('auth')->group(function (): void {
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    Route::post('/dashboard/cart', [CartItemController::class, 'store'])->name('dashboard.cart.store');
+    Route::get('/dashboard/cart/checkout', [CartItemController::class, 'checkout'])->name('dashboard.cart.checkout');
+    Route::patch('/dashboard/cart/{cartItem}', [CartItemController::class, 'update'])->name('dashboard.cart.update');
+    Route::delete('/dashboard/cart/{cartItem}', [CartItemController::class, 'destroy'])->name('dashboard.cart.destroy');
+});
