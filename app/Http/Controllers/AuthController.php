@@ -34,7 +34,6 @@ class AuthController extends Controller
 
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
-
             return redirect()->route(Auth::user()->is_admin ? 'admin.dashboard' : 'dashboard');
         }
 
