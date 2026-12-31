@@ -1,7 +1,7 @@
 <?php
 
-use App\Http\Controllers\Admin\CompanyValueController;
 use App\Http\Controllers\Admin\BlogController;
+use App\Http\Controllers\Admin\CompanyValueController;
 use App\Http\Controllers\Admin\EditingHistoryController;
 use App\Http\Controllers\Admin\EventController;
 use App\Http\Controllers\Admin\GalleryController;
@@ -25,6 +25,12 @@ Route::get('/admin/login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/admin/login', [AuthController::class, 'login'])
     ->middleware('throttle:5,1')
     ->name('admin.login.submit');
+Route::get('/register', [AuthController::class, 'showRegistration'])
+    ->middleware('guest')
+    ->name('register');
+Route::post('/register', [AuthController::class, 'register'])
+    ->middleware(['guest', 'throttle:5,1'])
+    ->name('register.submit');
 
 Route::prefix('admin')
     ->name('admin.')
