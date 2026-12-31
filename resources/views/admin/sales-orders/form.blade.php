@@ -32,11 +32,6 @@
                     @error('customer_email')<p class="text-sm text-red-600">{{ $message }}</p>@enderror
                 </div>
                 <div class="flex flex-col gap-2">
-                    <label for="quantity" class="text-sm font-bold">Quantity</label>
-                    <input id="quantity" name="quantity" type="number" value="{{ old('quantity', $salesOrder->quantity ?? '') }}" required min="0.01" step="0.01" class="w-full rounded-xl border border-[#d6d7ce] px-4 py-3 outline-none focus:border-[#49a32d] focus:ring-4 focus:ring-[#49a32d]/10">
-                    @error('quantity')<p class="text-sm text-red-600">{{ $message }}</p>@enderror
-                </div>
-                <div class="flex flex-col gap-2">
                     <label for="total_amount" class="text-sm font-bold">Total amount</label>
                     <input id="total_amount" name="total_amount" type="number" value="{{ old('total_amount', $salesOrder->total_amount ?? '') }}" required min="0" step="0.01" class="w-full rounded-xl border border-[#d6d7ce] px-4 py-3 outline-none focus:border-[#49a32d] focus:ring-4 focus:ring-[#49a32d]/10">
                     @error('total_amount')<p class="text-sm text-red-600">{{ $message }}</p>@enderror
@@ -46,11 +41,6 @@
                     <input id="status" name="status" type="text" value="{{ old('status', $salesOrder->status ?? 'pending') }}" required maxlength="50" class="w-full rounded-xl border border-[#d6d7ce] px-4 py-3 outline-none focus:border-[#49a32d] focus:ring-4 focus:ring-[#49a32d]/10">
                     @error('status')<p class="text-sm text-red-600">{{ $message }}</p>@enderror
                 </div>
-            </div>
-            <div class="flex flex-col gap-2">
-                <label for="product_description" class="text-sm font-bold">Product description</label>
-                <textarea id="product_description" name="product_description" rows="4" maxlength="10000" required class="w-full resize-y rounded-xl border border-[#d6d7ce] px-4 py-3 outline-none focus:border-[#49a32d] focus:ring-4 focus:ring-[#49a32d]/10">{{ old('product_description', $salesOrder->product_description ?? '') }}</textarea>
-                @error('product_description')<p class="text-sm text-red-600">{{ $message }}</p>@enderror
             </div>
             <div class="flex flex-wrap justify-end gap-3 border-t border-[#eeeeea] pt-5">
                 <a href="{{ route('admin.sales-orders.index') }}" class="rounded-xl border border-[#d6d7ce] px-5 py-3 font-semibold">Cancel</a>

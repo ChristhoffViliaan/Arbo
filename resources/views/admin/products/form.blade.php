@@ -31,11 +31,23 @@
             </div>
 
             <div class="flex flex-col gap-2">
-                <label for="price" class="text-sm font-bold">Price or pricing note</label>
-                <input id="price" name="price" type="text" value="{{ old('price', $product->price ?? '') }}" required maxlength="255"
+                <label for="unit_price" class="text-sm font-bold">Unit price (Rp)</label>
+                <input id="unit_price" name="unit_price" type="number" min="0" step="1" value="{{ old('unit_price', $product->unit_price ?? 0) }}" required
                        class="w-full rounded-xl border border-[#d6d7ce] px-4 py-3 outline-none transition focus:border-[#49a32d] focus:ring-4 focus:ring-[#49a32d]/10">
-                @error('price') <p class="text-sm text-red-600">{{ $message }}</p> @enderror
+                @error('unit_price') <p class="text-sm text-red-600">{{ $message }}</p> @enderror
             </div>
+
+            <div class="flex flex-col gap-2">
+                <label for="quantity" class="text-sm font-bold">Quantity in stock</label>
+                <input id="quantity" name="quantity" type="number" min="0" step="1" value="{{ old('quantity', $product->quantity ?? 0) }}" required
+                       class="w-full rounded-xl border border-[#d6d7ce] px-4 py-3 outline-none transition focus:border-[#49a32d] focus:ring-4 focus:ring-[#49a32d]/10">
+                @error('quantity') <p class="text-sm text-red-600">{{ $message }}</p> @enderror
+            </div>
+
+            <label class="flex items-center gap-3 text-sm font-bold">
+                <input name="show_price" type="checkbox" value="1" @checked(old() ? old('show_price') : ($product->show_price ?? false))>
+                Show price
+            </label>
 
             <div class="flex flex-col gap-3">
                 <label for="image" class="text-sm font-bold">Product image {{ $isEditing ? '(optional)' : '' }}</label>

@@ -12,6 +12,7 @@ class User extends Authenticatable
 
     protected $fillable = [
         'username',
+        'email',
         'password',
         'is_admin',
     ];
@@ -27,5 +28,25 @@ class User extends Authenticatable
             'password' => 'hashed',
             'is_admin' => 'boolean',
         ];
+    }
+
+    public function shoppingCart()
+    {
+        return $this->hasOne(ShoppingCart::class);
+    }
+
+    public function salesOrders()
+    {
+        return $this->hasMany(SalesOrder::class);
+    }
+
+    public function salesHistories()
+    {
+        return $this->hasMany(SalesHistory::class);
+    }
+
+    public function editingHistories()
+    {
+        return $this->hasMany(EditingHistory::class);
     }
 }

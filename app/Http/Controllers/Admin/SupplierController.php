@@ -57,6 +57,11 @@ class SupplierController extends Controller
 
     public function destroy(Supplier $supplier): RedirectResponse
     {
+        if ($supplier->receiveProducts()->exists()) {
+            return redirect()->route('admin.suppliers.index')
+                ->with('status', 'This supplier has received-product records and cannot be deleted.');
+        }
+
         $supplier->delete();
 
         return redirect()

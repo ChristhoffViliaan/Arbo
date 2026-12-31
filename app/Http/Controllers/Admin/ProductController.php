@@ -21,7 +21,7 @@ class ProductController extends Controller
             ->where(function ($query) use ($search): void {
                 $query->where('name', 'like', '%' . $search . '%')
                     ->orWhere('description', 'like', '%' . $search . '%')
-                    ->orWhere('price', 'like', '%' . $search . '%');
+                    ->orWhere('unit_price', 'like', '%' . $search . '%');
             })
             ->orderBy('id')
             ->paginate(5)
@@ -40,13 +40,14 @@ class ProductController extends Controller
         $data = $request->validate([
             'name' => ['required', 'string', 'max:255', 'unique:products,name'],
             'description' => ['required', 'string', 'max:10000'],
-            'price' => ['required', 'string', 'max:255'],
+            'unit_price' => ['required', 'integer', 'min:0'],
+            'quantity' => ['required', 'integer', 'min:0', 'max:4294967295'],
             'image' => ['required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
         ], [
             'name.required' => 'Enter a product name.',
             'name.unique' => 'A product with this name already exists.',
             'description.required' => 'Enter a product description.',
-            'price.required' => 'Enter a product price or pricing note.',
+            'unit_price.required' => 'Enter the unit price.',
             'image.required' => 'Choose a product image.',
             'image.image' => 'The product image must be a valid image file.',
             'image.mimes' => 'The product image must be JPG, JPEG, PNG, or WebP.',
@@ -60,6 +61,7 @@ class ProductController extends Controller
         }
 
         $data['image'] = $imagePath;
+        $data['show_price'] = $request->boolean('show_price');
         Product::create($data);
 
         return redirect()->route('admin.products.index')->with('status', 'Product created.');
@@ -75,19 +77,21 @@ class ProductController extends Controller
         $data = $request->validate([
             'name' => ['required', 'string', 'max:255', Rule::unique('products', 'name')->ignore($product->id)],
             'description' => ['required', 'string', 'max:10000'],
-            'price' => ['required', 'string', 'max:255'],
+            'unit_price' => ['required', 'integer', 'min:0'],
+            'quantity' => ['required', 'integer', 'min:0', 'max:4294967295'],
             'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
         ], [
             'name.required' => 'Enter a product name.',
             'name.unique' => 'A product with this name already exists.',
             'description.required' => 'Enter a product description.',
-            'price.required' => 'Enter a product price or pricing note.',
+            'unit_price.required' => 'Enter the unit price.',
             'image.image' => 'The product image must be a valid image file.',
             'image.mimes' => 'The product image must be JPG, JPEG, PNG, or WebP.',
             'image.max' => 'The product image must not exceed 5 MB.',
         ]);
 
         unset($data['image']);
+        $data['show_price'] = $request->boolean('show_price');
 
         if ($request->hasFile('image')) {
             $imagePath = $request->file('image')->storePublicly('uploads/products', 'public');
@@ -111,6 +115,13 @@ class ProductController extends Controller
 
     public function destroy(Product $product): RedirectResponse
     {
+        if ($product->salesOrderItems()->exists()
+            || $product->receiveProductItems()->exists()
+            || $product->salesHistories()->exists()) {
+            return redirect()->route('admin.products.index')
+                ->with('status', 'This product has transaction history and cannot be deleted.');
+        }
+
         $image = $product->image;
         $product->delete();
         $this->deleteUploadedImage($image);

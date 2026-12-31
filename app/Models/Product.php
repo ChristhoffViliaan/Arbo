@@ -16,8 +16,19 @@ class Product extends Model
         'name',
         'description',
         'image',
-        'price',
+        'unit_price',
+        'quantity',
+        'show_price',
     ];
+
+    protected function casts(): array
+    {
+        return [
+            'unit_price' => 'integer',
+            'quantity' => 'integer',
+            'show_price' => 'boolean',
+        ];
+    }
 
     public function imageUrl(): string
     {
@@ -26,5 +37,25 @@ class Product extends Model
         }
 
         return asset('images/'.ltrim($this->image, '/'));
+    }
+
+    public function salesOrderItems()
+    {
+        return $this->hasMany(SalesOrderItem::class);
+    }
+
+    public function receiveProductItems()
+    {
+        return $this->hasMany(ReceiveProductItem::class);
+    }
+
+    public function salesHistories()
+    {
+        return $this->hasMany(SalesHistory::class);
+    }
+
+    public function cartItems()
+    {
+        return $this->hasMany(CartItem::class);
     }
 }

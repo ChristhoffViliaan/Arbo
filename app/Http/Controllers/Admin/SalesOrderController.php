@@ -78,8 +78,6 @@ class SalesOrderController extends Controller
             ],
             'customer_name' => ['required', 'string', 'max:255'],
             'customer_email' => ['nullable', 'email', 'max:255'],
-            'product_description' => ['required', 'string', 'max:10000'],
-            'quantity' => ['required', 'numeric', 'gt:0'],
             'total_amount' => ['required', 'numeric', 'min:0'],
             'order_date' => ['required', 'date'],
             'status' => ['required', 'string', 'max:50'],
