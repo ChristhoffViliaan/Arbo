@@ -70,7 +70,7 @@ class CartItemController extends Controller
 
     private function ensureStock(Product $product, int $quantity): void
     {
-        if ($quantity > $product->quantity) {
+        if ($product->tracksInventory() && $quantity > $product->quantity) {
             throw ValidationException::withMessages([
                 'quantity' => "Only {$product->quantity} units of {$product->name} are currently available.",
             ]);
