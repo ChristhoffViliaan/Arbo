@@ -4,12 +4,16 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Product;
+use App\Models\SalesHistory;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 use RuntimeException;
+use Throwable;
 
 class ProductController extends Controller
 {
@@ -62,7 +66,29 @@ class ProductController extends Controller
 
         $data['image'] = $imagePath;
         $data['show_price'] = $request->boolean('show_price');
-        Product::create($data);
+
+        try {
+            $product = DB::transaction(function () use ($data): Product {
+                $product = Product::create($data);
+
+                if ((int) $product->quantity > 0) {
+                    SalesHistory::query()->create([
+                        'user_id' => Auth::id(),
+                        'product_id' => $product->id,
+                        'movement_type' => 'initial',
+                        'quantity_changed' => $product->quantity,
+                        'previous_quantity' => 0,
+                        'new_quantity' => $product->quantity,
+                        'notes' => 'Initial stock entered when the product was created.',
+                    ]);
+                }
+
+                return $product;
+            });
+        } catch (Throwable $exception) {
+            Storage::disk('public')->delete($imagePath);
+            throw $exception;
+        }
 
         return redirect()->route('admin.products.index')->with('status', 'Product created.');
     }
@@ -92,21 +118,49 @@ class ProductController extends Controller
 
         unset($data['image']);
         $data['show_price'] = $request->boolean('show_price');
+        $previousImage = null;
+        $newImage = null;
 
         if ($request->hasFile('image')) {
-            $imagePath = $request->file('image')->storePublicly('uploads/products', 'public');
+            $newImage = $request->file('image')->storePublicly('uploads/products', 'public');
 
-            if ($imagePath === false) {
+            if ($newImage === false) {
                 throw new RuntimeException('Unable to store the product image.');
             }
 
             $previousImage = $product->image;
-            $data['image'] = $imagePath;
+            $data['image'] = $newImage;
         }
 
-        $product->update($data);
+        try {
+            DB::transaction(function () use ($product, $data): void {
+                $lockedProduct = Product::query()->lockForUpdate()->findOrFail($product->id);
+                $previousQuantity = (int) $lockedProduct->quantity;
+                $newQuantity = (int) $data['quantity'];
 
-        if (isset($previousImage)) {
+                $lockedProduct->update($data);
+
+                if ($previousQuantity !== $newQuantity) {
+                    SalesHistory::query()->create([
+                        'user_id' => Auth::id(),
+                        'product_id' => $lockedProduct->id,
+                        'movement_type' => 'adjustment',
+                        'quantity_changed' => $newQuantity - $previousQuantity,
+                        'previous_quantity' => $previousQuantity,
+                        'new_quantity' => $newQuantity,
+                        'notes' => 'Manual stock adjustment by an administrator.',
+                    ]);
+                }
+            });
+        } catch (Throwable $exception) {
+            if ($newImage !== null) {
+                Storage::disk('public')->delete($newImage);
+            }
+
+            throw $exception;
+        }
+
+        if ($previousImage !== null) {
             $this->deleteUploadedImage($previousImage);
         }
 

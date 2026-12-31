@@ -44,7 +44,12 @@
                 </div>
                 <div class="flex flex-col gap-2 sm:col-span-2">
                     <label for="status" class="text-sm font-bold">Status</label>
-                    <input id="status" name="status" type="text" value="{{ old('status', $payment->status ?? 'pending') }}" required maxlength="50" class="w-full rounded-xl border border-[#d6d7ce] px-4 py-3 outline-none focus:border-[#49a32d] focus:ring-4 focus:ring-[#49a32d]/10">
+                    <select id="status" name="status" required class="w-full rounded-xl border border-[#d6d7ce] bg-white px-4 py-3 outline-none focus:border-[#49a32d] focus:ring-4 focus:ring-[#49a32d]/10">
+                        @foreach (['pending' => 'Pending verification', 'paid' => 'Confirmed paid', 'rejected' => 'Rejected'] as $value => $label)
+                            <option value="{{ $value }}" @selected(old('status', $payment->status ?? 'pending') === $value)>{{ $label }}</option>
+                        @endforeach
+                    </select>
+                    <p class="text-xs text-[#777972]">An administrator must confirm a payment manually. The status is not changed automatically.</p>
                     @error('status')<p class="text-sm text-red-600">{{ $message }}</p>@enderror
                 </div>
             </div>

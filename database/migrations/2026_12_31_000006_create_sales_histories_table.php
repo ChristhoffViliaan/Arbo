@@ -13,7 +13,7 @@ return new class extends Migration
             $table->foreignId('user_id')->nullable()->constrained()->nullOnDelete();
             $table->foreignId('product_id')->constrained()->restrictOnDelete();
             $table->string('movement_type', 50);
-            $table->integer('quantity_changed'); // negative when stock goes out
+            $table->bigInteger('quantity_changed'); // negative when stock goes out
             $table->unsignedInteger('previous_quantity');
             $table->unsignedInteger('new_quantity');
             $table->text('notes')->nullable();

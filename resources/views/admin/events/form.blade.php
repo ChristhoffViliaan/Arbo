@@ -42,6 +42,17 @@
                     @error('ends_at')<p class="text-sm text-red-600">{{ $message }}</p>@enderror
                 </div>
             </div>
+            <div class="flex flex-col gap-2">
+                <label for="product_ids" class="text-sm font-bold">Products included in this event</label>
+                <select id="product_ids" name="product_ids[]" multiple size="6" class="w-full rounded-xl border border-[#d6d7ce] bg-white px-4 py-3 outline-none focus:border-[#49a32d] focus:ring-4 focus:ring-[#49a32d]/10">
+                    @foreach ($products as $product)
+                        <option value="{{ $product->id }}" @selected(in_array((string) $product->id, array_map('strval', old('product_ids', isset($event) ? $event->products->modelKeys() : [])), true))>{{ $product->name }}</option>
+                    @endforeach
+                </select>
+                <p class="text-xs text-[#777972]">Hold Ctrl (Windows) or Command (Mac) to select multiple products. A product can belong to more than one event.</p>
+                @error('product_ids')<p class="text-sm text-red-600">{{ $message }}</p>@enderror
+                @error('product_ids.*')<p class="text-sm text-red-600">{{ $message }}</p>@enderror
+            </div>
             <div class="flex flex-wrap justify-end gap-3 border-t border-[#eeeeea] pt-5">
                 <a href="{{ route('admin.events.index') }}" class="rounded-xl border border-[#d6d7ce] px-5 py-3 font-semibold">Cancel</a>
                 <button type="submit" class="rounded-xl bg-[#17251b] px-5 py-3 font-bold text-white">{{ $isEditing ? 'Save changes' : 'Create event' }}</button>

@@ -1,4 +1,4 @@
-@extends('dashboard.layout')
+@extends('admin.dashboard.layout')
 
 @section('title', 'Dashboard')
 @section('heading', 'Your Dashboard')
@@ -143,5 +143,11 @@
                 </tbody>
             </table>
         </div>
+
+        @if ($cartItems->isNotEmpty())
+            <div class="mt-5 flex flex-wrap items-center justify-end gap-3">
+                <a href="{{ route('dashboard.cart.checkout') }}" class="rounded-xl bg-[#49a32d] px-5 py-3 font-bold text-white transition-colors hover:bg-[#3d8d26]">Checkout on WhatsApp</a>
+            </div>
+        @endif
     </section>
 @endsection

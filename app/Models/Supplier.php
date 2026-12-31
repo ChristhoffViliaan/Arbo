@@ -2,12 +2,14 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\Auditable;
+
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Supplier extends Model
 {
-    use HasFactory;
+    use HasFactory, Auditable;
 
     protected $fillable = [
         'company_name',
@@ -18,11 +20,6 @@ class Supplier extends Model
         'materials_supplied',
     ];
 
-    protected function casts(): array
-    {
-        return [
-        ];
-    }
 
     public function receiveProducts()
     {

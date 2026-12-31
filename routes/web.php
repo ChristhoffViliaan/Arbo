@@ -9,6 +9,7 @@ use App\Http\Controllers\Admin\InventoryItemController;
 use App\Http\Controllers\Admin\MemberController;
 use App\Http\Controllers\Admin\PaymentController;
 use App\Http\Controllers\Admin\ProductController;
+use App\Http\Controllers\Admin\ReceiveProductController;
 use App\Http\Controllers\Admin\SalesOrderController;
 use App\Http\Controllers\Admin\SocialMediaController;
 use App\Http\Controllers\Admin\SupplierController;
@@ -21,9 +22,9 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index']);
 
-Route::get('/admin/login', [AuthController::class, 'showLogin'])->name('login');
+Route::get('/admin/login', [AuthController::class, 'showLogin'])->middleware('guest')->name('login');
 Route::post('/admin/login', [AuthController::class, 'login'])
-    ->middleware('throttle:5,1')
+    ->middleware(['guest', 'throttle:5,1'])
     ->name('admin.login.submit');
 Route::get('/register', [AuthController::class, 'showRegistration'])
     ->middleware('guest')
@@ -60,6 +61,9 @@ Route::prefix('admin')
                 ->only(['index', 'create', 'store', 'edit', 'update', 'destroy']);
             Route::resource('suppliers', SupplierController::class)
                 ->only(['index', 'create', 'store', 'edit', 'update', 'destroy']);
+            Route::resource('receive-products', ReceiveProductController::class)
+                ->only(['index', 'create', 'store', 'edit', 'update', 'destroy'])
+                ->parameters(['receive-products' => 'receiveProduct']);
             Route::resource('sales-orders', SalesOrderController::class)
                 ->only(['index', 'create', 'store', 'edit', 'update', 'destroy'])
                 ->parameters(['sales-orders' => 'salesOrder']);
@@ -79,5 +83,6 @@ Route::middleware('auth')->group(function (): void {
     Route::post('/dashboard/cart', [CartItemController::class, 'store'])->name('dashboard.cart.store');
     Route::patch('/dashboard/cart/{cartItem}', [CartItemController::class, 'update'])->name('dashboard.cart.update');
     Route::delete('/dashboard/cart/{cartItem}', [CartItemController::class, 'destroy'])->name('dashboard.cart.destroy');
+    Route::get('/dashboard/cart/checkout', [CartItemController::class, 'checkout'])->name('dashboard.cart.checkout');
 });
 

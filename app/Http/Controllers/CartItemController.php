@@ -68,6 +68,42 @@ class CartItemController extends Controller
         return redirect()->route('dashboard')->with('status', 'Product removed from your cart.');
     }
 
+    public function checkout(Request $request): RedirectResponse
+    {
+        $cartItems = $request->user()
+            ->shoppingCart()
+            ->with('items.product')
+            ->first()
+            ?->items ?? collect();
+
+        if ($cartItems->isEmpty()) {
+            return redirect()->route('dashboard')->with('status', 'Your cart is empty.');
+        }
+
+        foreach ($cartItems as $item) {
+            if ($item->product->tracksInventory() && $item->quantity > $item->product->quantity) {
+                return redirect()->route('dashboard')->with(
+                    'status',
+                    "The available stock for {$item->product->name} has changed. Please update your cart."
+                );
+            }
+        }
+
+        $lines = $cartItems->map(
+            fn (CartItem $item): string => '- '.$item->product->name.' x '.$item->quantity
+        )->implode("\n");
+
+        $customerName = $request->user()->name ?: $request->user()->username;
+        $message = "Hello Arbo, I would like to order:\n{$lines}\n\nName: {$customerName}";
+        $number = preg_replace('/\D+/', '', (string) config('arbo.whatsapp_number', '6285940790005'));
+
+        if ($number === '') {
+            return redirect()->route('dashboard')->with('status', 'The WhatsApp order contact has not been configured.');
+        }
+
+        return redirect()->away('https://wa.me/'.$number.'?text='.rawurlencode($message));
+    }
+
     private function ensureStock(Product $product, int $quantity): void
     {
         if ($product->tracksInventory() && $quantity > $product->quantity) {

@@ -51,6 +51,10 @@
             <h3 class="text-lg font-semibold">Suppliers</h3>
             <p class="mt-2 text-sm text-[#777972]">Maintain supplier contacts and materials.</p>
         </a>
+        <a href="{{ route('admin.receive-products.index') }}" class="rounded-xl bg-white p-6 shadow-sm transition-shadow hover:shadow-md">
+            <h3 class="text-lg font-semibold">Received Products</h3>
+            <p class="mt-2 text-sm text-[#777972]">Record supplier deliveries and update product stock.</p>
+        </a>
         <a href="{{ route('admin.sales-orders.index') }}" class="rounded-xl bg-white p-6 shadow-sm transition-shadow hover:shadow-md">
             <h3 class="text-lg font-semibold">Sales Orders</h3>
             <p class="mt-2 text-sm text-[#777972]">Manage customer orders and their status.</p>

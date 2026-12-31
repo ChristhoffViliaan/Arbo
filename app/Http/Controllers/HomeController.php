@@ -20,6 +20,7 @@ class HomeController extends Controller
             'blogs'         => OurBlog::orderBy('id')->get(),
             'ourGalleries'  => OurGallery::orderBy('id')->get(),
             'socialMedias'  => SocialMedia::orderBy('id')->get(),
+            'whatsappNumber' => config('arbo.whatsapp_number'),
         ]);
     }
 }

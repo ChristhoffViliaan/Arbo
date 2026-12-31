@@ -7,6 +7,13 @@ use Illuminate\Support\Str;
 
 class UserFactory extends Factory
 {
+    public function admin(): static
+    {
+        return $this->state(fn (array $attributes): array => [
+            'is_admin' => true,
+        ]);
+    }
+
     public function definition(): array
     {
         return [

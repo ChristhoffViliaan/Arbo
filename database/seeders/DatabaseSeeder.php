@@ -15,6 +15,7 @@ class DatabaseSeeder extends Seeder
             OurBlogSeeder::class,
             OurGallerySeeder::class,
             CompanyValuesSeeder::class,
+            AdminUserSeeder::class,
         ]);
     }
 }

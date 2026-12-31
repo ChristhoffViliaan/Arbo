@@ -8,6 +8,7 @@ use App\Models\SalesOrder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
 class PaymentController extends Controller
@@ -89,7 +90,7 @@ class PaymentController extends Controller
             'payment_method' => ['required', 'string', 'max:255'],
             'payment_date' => ['required', 'date'],
             'reference' => ['nullable', 'string', 'max:255'],
-            'status' => ['required', 'string', 'max:50'],
+            'status' => ['required', Rule::in(['pending', 'paid', 'rejected'])],
             'notes' => ['nullable', 'string', 'max:10000'],
         ]);
     }

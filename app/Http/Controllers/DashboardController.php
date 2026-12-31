@@ -35,6 +35,6 @@ class DashboardController extends Controller
                 : 0
         );
 
-        return view('dashboard.index', compact('products', 'search', 'cartItems', 'pricedSubtotal'));
+        return view('admin.dashboard.index', compact('products', 'search', 'cartItems', 'pricedSubtotal'));
     }
 }
