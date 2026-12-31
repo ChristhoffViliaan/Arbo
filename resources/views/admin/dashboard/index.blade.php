@@ -44,9 +44,7 @@
                     <div class="space-y-3 p-5">
                         <div class="flex items-start justify-between gap-3">
                             <h3 class="text-lg font-semibold">{{ $product->name }}</h3>
-                            @if (! $product->tracksInventory())
-                                <span class="shrink-0 rounded-full bg-[#f2eee6] px-3 py-1 text-xs font-semibold text-[#77674a]">Availability by request</span>
-                            @elseif ($product->quantity > 0)
+                            @if ($product->quantity > 0)
                                 <span class="shrink-0 rounded-full bg-[#eaf2e6] px-3 py-1 text-xs font-semibold text-[#347a24]">In stock</span>
                             @else
                                 <span class="shrink-0 rounded-full bg-[#f2eee6] px-3 py-1 text-xs font-semibold text-[#77674a]">Out of stock</span>
@@ -60,13 +58,12 @@
                                 Contact us for pricing
                             @endif
                         </p>
-                        @if (! $product->tracksInventory() || $product->quantity > 0)
+                        @if ($product->quantity > 0)
                             <form method="POST" action="{{ route('dashboard.cart.store') }}" class="flex items-center gap-3 border-t border-[#eeeeea] pt-4">
                                 @csrf
                                 <input type="hidden" name="product_id" value="{{ $product->id }}">
                                 <label class="sr-only" for="product-quantity-{{ $product->id }}">Quantity for {{ $product->name }}</label>
-                                <input id="product-quantity-{{ $product->id }}" type="number" name="quantity" value="1" min="1"
-                                       @if ($product->tracksInventory()) max="{{ $product->quantity }}" @endif
+                                <input id="product-quantity-{{ $product->id }}" type="number" name="quantity" value="1" min="1" max="{{ $product->quantity }}"
                                        class="w-20 rounded-lg border border-[#d6d7ce] px-3 py-2 outline-none focus:border-[#49a32d]">
                                 <button class="flex-1 rounded-lg bg-[#49a32d] px-4 py-2 font-semibold text-white transition-colors hover:bg-[#3d8d26]">
                                     Add to cart
@@ -146,13 +143,5 @@
                 </tbody>
             </table>
         </div>
-        @if ($cartItems->isNotEmpty())
-            <div class="mt-5 flex flex-wrap items-center justify-between gap-4 border-t border-[#eeeeea] pt-5">
-                <p class="text-sm text-[#777972]">Review your items with our team on WhatsApp to complete checkout.</p>
-                <a href="{{ route('dashboard.cart.checkout') }}" class="inline-flex items-center gap-2 rounded-xl bg-[#49b32c] px-5 py-3 font-semibold text-white transition-colors hover:bg-[#3d8d26]">
-                    Checkout on WhatsApp <span aria-hidden="true">↗</span>
-                </a>
-            </div>
-        @endif
     </section>
 @endsection
