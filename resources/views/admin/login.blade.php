@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Login | Arbo</title>
+    <title>Sign In | Arbo</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
@@ -12,11 +12,11 @@
     <main class="mx-4 w-full max-w-sm rounded-2xl border border-[#e2e5df] bg-white px-8 py-9 shadow-xl">
         <div class="mb-7 text-center">
             <h1 class="text-3xl font-bold tracking-tight text-[#17251b]">
-                Arbo Admin
+                Arbo
             </h1>
             <div class="mx-auto mt-3 h-1 w-12 rounded-full bg-[#49b32c]"></div>
             <p class="mt-4 text-sm text-[#777972]">
-                Sign in to manage the website
+                Sign in to your account
             </p>
         </div>
         @if ($errors->any())
@@ -61,10 +61,16 @@
                     type="submit"
                     class="rounded-lg bg-[#17251b] px-10 py-2.5 text-sm font-semibold text-white transition-colors duration-200 hover:bg-[#49b32c]"
                 >
-                    Login
+                    Sign in
                 </button>
             </div>
         </form>
+        <p class="mt-6 text-center text-sm text-[#777972]">
+            Don’t have an account?
+            <a href="{{ route('register') }}" class="font-semibold text-[#347a24] underline decoration-[#49b32c] underline-offset-4 hover:text-[#17251b]">
+                Create an account
+            </a>
+        </p>
     </main>
 </body>
 </html>

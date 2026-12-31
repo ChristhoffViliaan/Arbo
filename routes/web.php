@@ -77,7 +77,7 @@ Route::prefix('admin')
 Route::middleware('auth')->group(function (): void {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::post('/dashboard/cart', [CartItemController::class, 'store'])->name('dashboard.cart.store');
-    Route::get('/dashboard/cart/checkout', [CartItemController::class, 'checkout'])->name('dashboard.cart.checkout');
     Route::patch('/dashboard/cart/{cartItem}', [CartItemController::class, 'update'])->name('dashboard.cart.update');
     Route::delete('/dashboard/cart/{cartItem}', [CartItemController::class, 'destroy'])->name('dashboard.cart.destroy');
 });
+
